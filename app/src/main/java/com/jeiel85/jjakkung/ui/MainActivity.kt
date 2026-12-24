@@ -106,7 +106,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("짝은 돌아가도 만나요.", "막힌 길 옆에 트인 길이 있어요.", "하나를 치우면 다음이 보여요.", "천천히 둘러봐도 괜찮아요.", "오늘도 가지런히 비웠어요.")
 private val SLIDES = listOf("", "아래로 모여요", "왼쪽으로 모여요", "위로 모여요", "오른쪽으로 모여요")
 
 /** A pair that has just been joined: the two tiles, where they lay, and the line between them, shown for a moment while they fade. [t] runs from 0 to 1. */
@@ -247,7 +246,7 @@ private fun Play(pairing: Pairing, sound: Sound, soundOn: Boolean, setSound: () 
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide) 60.dp else 0.dp).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).background(light.ground.copy(alpha = .9f)).padding(24.dp)) {
                 Text("${table.cells / 2}쌍을 모두\n맞췄어요", color = light.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text((if (pairing.mixes == 0) "한 번도 섞지 않았어요. " else "${pairing.mixes}번 섞었지만 괜찮아요. ") + WORDS[table.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = light.ink, fontSize = 16.sp)
+                Text((if (pairing.mixes == 0) "한 번도 섞지 않았어요." else "${pairing.mixes}번 섞었어요."), Modifier.padding(top = 8.dp, bottom = 20.dp), color = light.ink, fontSize = 16.sp)
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(light.ink, light.ground)) { Text("다음 판으로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }
