@@ -225,17 +225,17 @@ private fun Play(pairing: Pairing, sound: Sound, soundOn: Boolean, setSound: () 
             })
         }
         Row(Modifier.align(Alignment.TopEnd).fillMaxWidth(if (wide) .42f else 1f).height(60.dp).padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            // In a narrow window the title gives way before the buttons do.
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Text("${table.number}번째 판", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = light.ink, maxLines = 1, softWrap = false)
-                Text(if (version >= 0) "${pairing.left / 2}쌍 남음 · ${if (table.slide == Table.STAY) light.name.substringBefore(' ') else SLIDES[table.slide]}" else "", Modifier.weight(1f).padding(start = 10.dp), color = light.ink, fontSize = 14.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            // The count and the way the tiles close up stand under the title: beside it, on a narrow phone, the way was cut off, and it is said nowhere else.
+            Column(Modifier.weight(1f)) {
+                Text("${table.number}번째 판", fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold, color = light.ink, maxLines = 1, softWrap = false)
+                Text(if (version >= 0) "${pairing.left / 2}쌍 남음 · ${if (table.slide == Table.STAY) light.name.substringBefore(' ') else SLIDES[table.slide]}" else "", color = light.ink, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             }
             Tool(if (soundOn) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff, if (soundOn) "소리 끄기" else "소리 켜기", light.ink, setSound)
             Tool(Icons.Outlined.GridView, "지나온 판 보기", light.ink, album)
         }
         if (!finished) Row(Modifier.align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter).fillMaxWidth(if (wide) .42f else 1f).height(60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(if (telling) "이을 짝이 없어 패를 섞었어요" else if (table.number < 3) "같은 그림 둘을 눌러요. 두 번까지 꺾는 길로 이어지면 짝이에요" else "",
-                Modifier.weight(1f).padding(start = 4.dp), color = light.ink, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Modifier.weight(1f).padding(start = 4.dp), color = light.ink, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Tool(Icons.AutoMirrored.Outlined.Undo, "하나 되돌리기", light.ink) {
                 if (!pairing.undo()) return@Tool
                 // The two tiles are back at once and glide to their cells from where they faded.
